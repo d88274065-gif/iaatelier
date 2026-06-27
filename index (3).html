@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA ATELIER — Automation & AI Agent Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: #000; color: #fff; overflow-x: hidden; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    overflow: hidden; text-align: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 100%, rgba(255,140,0,0.38) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 50% at 50% 100%, rgba(0,80,255,0.28) 0%, transparent 60%),
+      radial-gradient(ellipse 100% 70% at 50% 100%, rgba(0,200,150,0.14) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 30% at 50% 100%, rgba(255,200,50,0.22) 0%, transparent 40%),
+      #050510;
+    z-index: 0;
+  }
+  .stars {
+    position: absolute; inset: 0; z-index: 1;
+    background-image:
+      radial-gradient(1px 1px at 8%  6%,  rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 14%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 22% 4%,  rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 9%,  rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 52% 16%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 63% 5%,  rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 72% 22%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 82% 11%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 91% 18%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 18% 38%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 48% 26%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 77% 35%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 88% 28%, rgba(255,255,255,0.8) 0%, transparent 100%);
+  }
+  .aurora { position: absolute; bottom: 0; left: 0; right: 0; height: 72%; z-index: 1; pointer-events: none; }
+  .aurora-pillar { position: absolute; bottom: 0; border-radius: 3px 3px 0 0; }
+  .ap1  { left: 28%; height: 52%; background: linear-gradient(to top, rgba(255,140,0,0.75), transparent); width: 2px; }
+  .ap2  { left: 33%; height: 68%; background: linear-gradient(to top, rgba(0,150,255,0.85), transparent); width: 2px; }
+  .ap3  { left: 37%; height: 44%; background: linear-gradient(to top, rgba(255,80,0,0.65),  transparent); width: 3px; }
+  .ap4  { left: 41%; height: 82%; background: linear-gradient(to top, rgba(0,180,255,0.95), transparent); width: 2px; }
+  .ap5  { left: 45%; height: 58%; background: linear-gradient(to top, rgba(100,200,255,0.75), transparent); width: 2px; }
+  .ap6  { left: 50%; height: 92%; background: linear-gradient(to top, rgba(0,220,255,1), transparent); width: 3px; }
+  .ap7  { left: 55%; height: 63%; background: linear-gradient(to top, rgba(0,160,255,0.80), transparent); width: 2px; }
+  .ap8  { left: 59%; height: 48%; background: linear-gradient(to top, rgba(255,160,0,0.70), transparent); width: 2px; }
+  .ap9  { left: 63%; height: 76%; background: linear-gradient(to top, rgba(0,140,255,0.85), transparent); width: 3px; }
+  .ap10 { left: 67%; height: 38%; background: linear-gradient(to top, rgba(255,120,0,0.60), transparent); width: 2px; }
+  .ap11 { left: 71%; height: 55%; background: linear-gradient(to top, rgba(0,200,255,0.55), transparent); width: 2px; }
+  .planet-glow {
+    position: absolute; bottom: -22%; left: 50%; transform: translateX(-50%);
+    width: 1000px; height: 320px; border-radius: 50%;
+    background: radial-gradient(ellipse at center top, rgba(255,200,50,0.55) 0%, rgba(0,120,255,0.38) 30%, rgba(0,200,150,0.18) 60%, transparent 80%);
+    box-shadow: 0 -10px 90px rgba(255,180,50,0.40), 0 -5px 50px rgba(0,120,255,0.28); z-index: 2;
+  }
+  .planet-rim {
+    position: absolute; bottom: -13%; left: 50%; transform: translateX(-50%);
+    width: 1200px; height: 220px; border-radius: 50%;
+    border-top: 2px solid rgba(255,220,100,0.50);
+    box-shadow: 0 -2px 35px rgba(255,200,50,0.50), 0 -2px 70px rgba(0,150,255,0.28); z-index: 2;
+  }
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; padding: 22px 56px;
+  }
+  .nav-logo { font-size: 18px; font-weight: 800; letter-spacing: 0.12em; color: #fff; text-decoration: none; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta { display: flex; gap: 12px; align-items: center; }
+  .btn-outline {
+    padding: 8px 22px; border: 1px solid rgba(255,255,255,0.28); border-radius: 8px;
+    background: transparent; color: #fff; font-size: 14px; font-weight: 500;
+    cursor: pointer; text-decoration: none; transition: border-color 0.2s;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.6); }
+  .btn-filled {
+    padding: 8px 22px; border-radius: 8px; background: #fff; color: #000;
+    font-size: 14px; font-weight: 700; cursor: pointer; border: none;
+    text-decoration: none; transition: opacity 0.2s;
+  }
+  .btn-filled:hover { opacity: 0.88; }
+
+  /* ===== HERO CONTENT ===== */
+  .hero-content { position: relative; z-index: 5; max-width: 780px; padding: 0 24px; }
+  .beta-badge {
+    display: inline-block; padding: 6px 18px;
+    background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.20);
+    border-radius: 999px; font-size: 13px; color: rgba(255,255,255,0.80);
+    margin-bottom: 30px; backdrop-filter: blur(8px);
+  }
+  .hero-title { font-size: clamp(46px, 8vw, 82px); font-weight: 800; line-height: 1.07; letter-spacing: -0.025em; margin-bottom: 22px; }
+  .hero-subtitle { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.60); max-width: 530px; margin: 0 auto 38px; }
+  .hero-cta {
+    display: inline-block; padding: 14px 38px; background: #0f0f0f; color: #fff;
+    border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.18); cursor: pointer; transition: background 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover { background: #1c1c1c; transform: translateY(-2px); }
+
+  /* ===== STATS ===== */
+  .stats-section {
+    padding: 80px 56px; background: #000;
+    border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 40px; max-width: 960px; margin: 0 auto; text-align: center; }
+  .stat-num { font-size: 50px; font-weight: 800; letter-spacing: -0.035em; line-height: 1; margin-bottom: 8px; }
+  .stat-label { font-size: 14px; color: rgba(255,255,255,0.40); }
+
+  /* ===== SECTION BASE ===== */
+  .section { padding: 100px 56px; background: #05050f; }
+  .section-inner { max-width: 1120px; margin: 0 auto; }
+  .section-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(80,170,255,0.85); margin-bottom: 12px; }
+  .section-title { font-size: clamp(32px, 5vw, 54px); font-weight: 800; letter-spacing: -0.025em; color: #fff; margin-bottom: 16px; line-height: 1.1; }
+  .section-sub { font-size: 16px; color: rgba(255,255,255,0.48); max-width: 500px; line-height: 1.65; margin-bottom: 64px; }
+
+  /* ===== FEATURES ===== */
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .feature-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px; padding: 30px; transition: border-color 0.25s, background 0.25s, transform 0.2s;
+  }
+  .feature-card:hover { border-color: rgba(255,255,255,0.18); background: rgba(255,255,255,0.07); transform: translateY(-3px); }
+  .feature-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; font-size: 22px; }
+  .icon-blue { background: rgba(0,120,255,0.22); }
+  .icon-amber { background: rgba(255,160,0,0.22); }
+  .icon-teal { background: rgba(0,200,160,0.22); }
+  .icon-purple { background: rgba(140,80,255,0.22); }
+  .feature-title { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 10px; }
+  .feature-desc { font-size: 14px; color: rgba(255,255,255,0.48); line-height: 1.65; }
+
+  /* ===== HOW IT WORKS ===== */
+  .how-section { padding: 100px 56px; background: #000; }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; max-width: 1120px; margin: 0 auto; }
+  .step { position: relative; padding-top: 20px; }
+  .step-line { position: absolute; top: 0; left: 0; height: 2px; width: 40px; background: linear-gradient(to right, rgba(80,170,255,0.8), transparent); border-radius: 2px; }
+  .step-num { font-size: 13px; font-weight: 700; color: rgba(80,170,255,0.7); letter-spacing: 0.1em; margin-bottom: 14px; }
+  .step-title { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+  .step-desc { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.65; }
+
+  /* ===== FORMS SECTION ===== */
+  .forms-section { padding: 100px 56px; background: #05050f; }
+  .forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; max-width: 1120px; margin: 0 auto; }
+  .form-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 20px; padding: 36px;
+  }
+  .form-card-title { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .form-card-sub { font-size: 14px; color: rgba(255,255,255,0.45); margin-bottom: 28px; line-height: 1.5; }
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.60); margin-bottom: 6px; }
+  .form-input, .form-textarea, .form-select {
+    width: 100%; padding: 11px 14px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; color: #fff; font-size: 14px; font-family: 'Inter', sans-serif;
+    outline: none; transition: border-color 0.2s, background 0.2s;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.28); }
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: rgba(80,170,255,0.55); background: rgba(255,255,255,0.09);
+  }
+  .form-textarea { resize: vertical; min-height: 100px; }
+  .form-select option { background: #111; color: #fff; }
+  .form-btn {
+    width: 100%; padding: 13px; border-radius: 10px; border: none;
+    font-size: 15px; font-weight: 600; cursor: pointer; transition: opacity 0.2s, transform 0.15s;
+    font-family: 'Inter', sans-serif; margin-top: 4px;
+  }
+  .form-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-blue { background: rgba(59,130,246,0.85); color: #fff; }
+  .btn-green { background: rgba(16,185,129,0.85); color: #fff; }
+  .btn-purple { background: rgba(139,92,246,0.85); color: #fff; }
+  .success-msg {
+    display: none; margin-top: 14px; padding: 12px 16px;
+    background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.30);
+    border-radius: 10px; font-size: 14px; color: rgba(16,185,129,0.90); text-align: center;
+  }
+  .success-msg.show { display: block; }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonial-section { padding: 100px 56px; background: #000; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1120px; margin: 0 auto; }
+  .testimonial-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 28px; }
+  .testimonial-stars { color: #fbbf24; font-size: 14px; margin-bottom: 14px; }
+  .testimonial-text { font-size: 15px; color: rgba(255,255,255,0.70); line-height: 1.7; margin-bottom: 20px; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+  .av1 { background: linear-gradient(135deg, #3b82f6, #8b5cf6); }
+  .av2 { background: linear-gradient(135deg, #10b981, #3b82f6); }
+  .av3 { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+  .author-name { font-size: 14px; font-weight: 600; color: #fff; }
+  .author-role { font-size: 12px; color: rgba(255,255,255,0.40); }
+
+  /* ===== CTA ===== */
+  .cta-section { padding: 130px 56px; background: #05050f; text-align: center; position: relative; overflow: hidden; }
+  .cta-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 700px; height: 350px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,100,255,0.14) 0%, transparent 70%); pointer-events: none; }
+  .cta-title { font-size: clamp(36px, 6vw, 64px); font-weight: 800; color: #fff; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 18px; position: relative; }
+  .cta-sub { font-size: 16px; color: rgba(255,255,255,0.48); margin-bottom: 44px; position: relative; }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-primary { padding: 15px 36px; background: #fff; color: #000; border-radius: 999px; font-size: 15px; font-weight: 700; border: none; cursor: pointer; transition: opacity 0.2s, transform 0.15s; text-decoration: none; }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-ghost { padding: 15px 36px; background: transparent; color: rgba(255,255,255,0.70); border-radius: 999px; font-size: 15px; font-weight: 500; border: 1px solid rgba(255,255,255,0.22); cursor: pointer; transition: border-color 0.2s, color 0.2s; text-decoration: none; }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.55); color: #fff; }
+
+  /* ===== FOOTER ===== */
+  footer { padding: 44px 56px; background: #000; border-top: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+  .footer-left { display: flex; flex-direction: column; gap: 6px; }
+  .footer-logo { font-size: 17px; font-weight: 800; letter-spacing: 0.1em; color: #fff; }
+  .footer-tagline { font-size: 12px; color: rgba(255,255,255,0.30); }
+  .footer-links { display: flex; gap: 28px; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.38); font-size: 13px; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.70); }
+  .footer-copy { color: rgba(255,255,255,0.28); font-size: 12px; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .navbar { padding: 16px 22px; }
+    .nav-links { display: none; }
+    .hero-title { font-size: 40px; }
+    .section, .how-section, .testimonial-section, .cta-section, .forms-section { padding: 70px 22px; }
+    .stats-section { padding: 60px 22px; }
+    footer { padding: 32px 22px; flex-direction: column; align-items: flex-start; }
+    .planet-glow { width: 500px; } .planet-rim { width: 650px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="stars"></div>
+  <div class="aurora">
+    <div class="aurora-pillar ap1"></div><div class="aurora-pillar ap2"></div>
+    <div class="aurora-pillar ap3"></div><div class="aurora-pillar ap4"></div>
+    <div class="aurora-pillar ap5"></div><div class="aurora-pillar ap6"></div>
+    <div class="aurora-pillar ap7"></div><div class="aurora-pillar ap8"></div>
+    <div class="aurora-pillar ap9"></div><div class="aurora-pillar ap10"></div>
+    <div class="aurora-pillar ap11"></div>
+  </div>
+  <div class="planet-glow"></div>
+  <div class="planet-rim"></div>
+  <nav class="navbar">
+    <a href="#" class="nav-logo">IA ATELIER</a>
+    <ul class="nav-links">
+      <li><a href="#features">Platform</a></li>
+      <li><a href="#how">Solutions</a></li>
+      <li><a href="#connect">Contact</a></li>
+      <li><a href="admin.html">Admin</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#waitlist" class="btn-outline">Join Waitlist</a>
+      <a href="#connect" class="btn-filled">Get Started</a>
+    </div>
+  </nav>
+  <div class="hero-content">
+    <div class="beta-badge">✦ Beta Version is launching on 12th September</div>
+    <h1 class="hero-title">Next-gen enterprise<br>with AI Agents</h1>
+    <p class="hero-subtitle">Accelerate the speed of business with the IA ATELIER Platform and our AI solutions for work, service, and process.</p>
+    <a href="#connect" class="hero-cta">Get Started</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stats-grid">
+    <div><div class="stat-num">10x</div><div class="stat-label">Faster automation</div></div>
+    <div><div class="stat-num">500+</div><div class="stat-label">Enterprise clients</div></div>
+    <div><div class="stat-num">99.9%</div><div class="stat-label">Uptime SLA</div></div>
+    <div><div class="stat-num">50M+</div><div class="stat-label">Tasks automated</div></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-inner">
+    <div class="section-eyebrow">Platform</div>
+    <h2 class="section-title">Built for enterprise<br>scale and speed</h2>
+    <p class="section-sub">Everything your team needs to deploy, manage, and scale AI agents across your entire organization.</p>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon icon-blue">⚡</div><div class="feature-title">AI Agent Orchestration</div><div class="feature-desc">Deploy intelligent agents that work autonomously across your business workflows without manual intervention.</div></div>
+      <div class="feature-card"><div class="feature-icon icon-amber">🔄</div><div class="feature-title">Process Automation</div><div class="feature-desc">Automate repetitive processes end-to-end with smart agents that learn and adapt in real time.</div></div>
+      <div class="feature-card"><div class="feature-icon icon-teal">📊</div><div class="feature-title">Real-time Analytics</div><div class="feature-desc">Monitor every agent, task, and workflow from a unified dashboard with live performance insights.</div></div>
+      <div class="feature-card"><div class="feature-icon icon-purple">🔒</div><div class="feature-title">Enterprise Security</div><div class="feature-desc">SOC 2 Type II compliant infrastructure with role-based access, audit logs, and data residency controls.</div></div>
+      <div class="feature-card"><div class="feature-icon icon-blue">🤖</div><div class="feature-title">Multi-Agent Collaboration</div><div class="feature-desc">Multiple AI agents working together, delegating tasks and coordinating outcomes without human oversight.</div></div>
+      <div class="feature-card"><div class="feature-icon icon-teal">🔗</div><div class="feature-title">200+ Integrations</div><div class="feature-desc">Connect with your existing tools — Slack, Salesforce, SAP, and hundreds more via native connectors.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-inner">
+    <div class="section-eyebrow">How it works</div>
+    <h2 class="section-title">From setup to<br>automation in minutes</h2>
+    <p class="section-sub">Three simple steps to transform how your enterprise operates.</p>
+    <div class="steps-grid">
+      <div class="step"><div class="step-line"></div><div class="step-num">01</div><div class="step-title">Connect your tools</div><div class="step-desc">Integrate IA ATELIER with your existing software stack in minutes using our one-click connectors.</div></div>
+      <div class="step"><div class="step-line"></div><div class="step-num">02</div><div class="step-title">Configure AI agents</div><div class="step-desc">Define your workflows in plain language. No coding required — our agents understand your business context.</div></div>
+      <div class="step"><div class="step-line"></div><div class="step-num">03</div><div class="step-title">Automate and scale</div><div class="step-desc">Watch your agents handle thousands of tasks simultaneously while you focus on what matters most.</div></div>
+      <div class="step"><div class="step-line"></div><div class="step-num">04</div><div class="step-title">Monitor and improve</div><div class="step-desc">Track performance in real time and let agents learn from outcomes to continuously improve results.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonial-section">
+  <div class="section-inner">
+    <div class="section-eyebrow">Testimonials</div>
+    <h2 class="section-title">Trusted by teams<br>at scale</h2>
+    <p class="section-sub" style="margin-bottom:48px;">See what enterprise leaders are saying about IA ATELIER.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"IA ATELIER cut our customer service response time by 80%. The AI agents handle routine queries around the clock."</p><div class="testimonial-author"><div class="author-avatar av1">SR</div><div><div class="author-name">Sarah Reynolds</div><div class="author-role">VP Operations, TechCorp</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"We automated our entire onboarding pipeline in two weeks. What used to take 3 people now runs in under an hour."</p><div class="testimonial-author"><div class="author-avatar av2">MK</div><div><div class="author-name">Marcus Kim</div><div class="author-role">CTO, FinanceFlow</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"The multi-agent collaboration feature is unlike anything we've seen. Our supply chain runs itself now."</p><div class="testimonial-author"><div class="author-avatar av3">AP</div><div><div class="author-name">Aisha Patel</div><div class="author-role">Director of AI, GlobalLogix</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMS SECTION -->
+<section class="forms-section" id="connect">
+  <div class="section-inner">
+    <div class="section-eyebrow">Connect</div>
+    <h2 class="section-title">Get in touch</h2>
+    <p class="section-sub" style="margin-bottom:48px;">Join our waitlist, subscribe for updates, or send us a message.</p>
+    <div class="forms-grid">
+
+      <!-- WAITLIST FORM -->
+      <div class="form-card" id="waitlist">
+        <div class="form-card-title">🚀 Join the Waitlist</div>
+        <div class="form-card-sub">Be first to access IA ATELIER when we launch in September.</div>
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-input" type="text" id="wl-name" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Work Email</label>
+          <input class="form-input" type="email" id="wl-email" placeholder="you@company.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Company</label>
+          <input class="form-input" type="text" id="wl-company" placeholder="Company name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Team Size</label>
+          <select class="form-select" id="wl-size">
+            <option value="">Select team size</option>
+            <option>1–10</option><option>11–50</option><option>51–200</option><option>200+</option>
+          </select>
+        </div>
+        <button class="form-btn btn-purple" onclick="submitForm('waitlist')">Join Waitlist →</button>
+        <div class="success-msg" id="waitlist-success">✓ You're on the list! We'll notify you at launch.</div>
+      </div>
+
+      <!-- NEWSLETTER FORM -->
+      <div class="form-card">
+        <div class="form-card-title">📬 Newsletter</div>
+        <div class="form-card-sub">Get AI automation insights, product updates, and industry news — weekly.</div>
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-input" type="text" id="nl-name" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" id="nl-email" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Interests</label>
+          <select class="form-select" id="nl-interest">
+            <option value="">Select topic</option>
+            <option>AI Automation</option><option>Enterprise AI</option><option>Product Updates</option><option>All of the above</option>
+          </select>
+        </div>
+        <button class="form-btn btn-green" onclick="submitForm('newsletter')" style="margin-top:68px;">Subscribe →</button>
+        <div class="success-msg" id="newsletter-success">✓ Subscribed! First newsletter arrives this week.</div>
+      </div>
+
+      <!-- CONTACT FORM -->
+      <div class="form-card">
+        <div class="form-card-title">💬 Contact Us</div>
+        <div class="form-card-sub">Have a question or want to explore an enterprise plan? We'd love to hear from you.</div>
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-input" type="text" id="ct-name" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" id="ct-email" placeholder="you@company.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <select class="form-select" id="ct-subject">
+            <option value="">Select subject</option>
+            <option>Enterprise Plan</option><option>Partnership</option><option>Technical Support</option><option>General Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" id="ct-message" placeholder="Tell us how we can help..."></textarea>
+        </div>
+        <button class="form-btn btn-blue" onclick="submitForm('contact')">Send Message →</button>
+        <div class="success-msg" id="contact-success">✓ Message received! We'll reply within 24 hours.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-glow"></div>
+  <h2 class="cta-title">Ready to transform<br>your enterprise?</h2>
+  <p class="cta-sub">Join 500+ companies already accelerating with IA ATELIER AI Agents.</p>
+  <div class="cta-buttons">
+    <a href="#waitlist" class="btn-primary">Join the Waitlist</a>
+    <a href="#connect" class="btn-ghost">Talk to sales →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-logo">IA ATELIER</div>
+    <div class="footer-tagline">Next-gen enterprise with AI Agents</div>
+  </div>
+  <div class="footer-links">
+    <a href="#features">Platform</a>
+    <a href="#how">Solutions</a>
+    <a href="#connect">Contact</a>
+    <a href="admin.html">Admin</a>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+  </div>
+  <div class="footer-copy">© 2025 IA ATELIER. All rights reserved.</div>
+</footer>
+
+<script>
+  // Save submissions to localStorage
+  function getDB() {
+    try { return JSON.parse(localStorage.getItem('ia_atelier_db') || '{"waitlist":[],"newsletter":[],"contact":[]}'); }
+    catch(e) { return { waitlist:[], newsletter:[], contact:[] }; }
+  }
+  function saveDB(db) { localStorage.setItem('ia_atelier_db', JSON.stringify(db)); }
+
+  function submitForm(type) {
+    let data = {};
+    let valid = true;
+
+    if (type === 'waitlist') {
+      const name = document.getElementById('wl-name').value.trim();
+      const email = document.getElementById('wl-email').value.trim();
+      const company = document.getElementById('wl-company').value.trim();
+      const size = document.getElementById('wl-size').value;
+      if (!name || !email) { valid = false; alert('Please fill in your name and email.'); }
+      data = { name, email, company, size, date: new Date().toISOString() };
+    } else if (type === 'newsletter') {
+      const name = document.getElementById('nl-name').value.trim();
+      const email = document.getElementById('nl-email').value.trim();
+      const interest = document.getElementById('nl-interest').value;
+      if (!name || !email) { valid = false; alert('Please fill in your name and email.'); }
+      data = { name, email, interest, date: new Date().toISOString() };
+    } else if (type === 'contact') {
+      const name = document.getElementById('ct-name').value.trim();
+      const email = document.getElementById('ct-email').value.trim();
+      const subject = document.getElementById('ct-subject').value;
+      const message = document.getElementById('ct-message').value.trim();
+      if (!name || !email || !message) { valid = false; alert('Please fill in name, email, and message.'); }
+      data = { name, email, subject, message, date: new Date().toISOString() };
+    }
+
+    if (!valid) return;
+
+    const db = getDB();
+    db[type].push(data);
+    saveDB(db);
+
+    const msg = document.getElementById(type + '-success');
+    msg.classList.add('show');
+    setTimeout(() => msg.classList.remove('show'), 5000);
+
+    // Clear fields
+    if (type === 'waitlist') {
+      ['wl-name','wl-email','wl-company'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('wl-size').value = '';
+    } else if (type === 'newsletter') {
+      ['nl-name','nl-email'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('nl-interest').value = '';
+    } else if (type === 'contact') {
+      ['ct-name','ct-email','ct-message'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('ct-subject').value = '';
+    }
+  }
+</script>
+</body>
+</html>

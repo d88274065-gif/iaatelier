@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA ATELIER — Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #08080f; color: #fff; min-height: 100vh; }
+
+  /* ===== LOGIN SCREEN ===== */
+  #login-screen {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse 60% 60% at 50% 0%, rgba(0,80,255,0.18) 0%, transparent 70%), #08080f;
+  }
+  .login-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 20px; padding: 48px 40px; width: 100%; max-width: 380px; text-align: center;
+  }
+  .login-logo { font-size: 16px; font-weight: 800; letter-spacing: 0.12em; color: #fff; margin-bottom: 6px; }
+  .login-sub { font-size: 13px; color: rgba(255,255,255,0.35); margin-bottom: 36px; }
+  .login-title { font-size: 22px; font-weight: 700; margin-bottom: 28px; }
+  .l-input {
+    width: 100%; padding: 12px 16px; margin-bottom: 14px;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; color: #fff; font-size: 14px; font-family: 'Inter', sans-serif;
+    outline: none; transition: border-color 0.2s;
+  }
+  .l-input:focus { border-color: rgba(80,170,255,0.55); }
+  .l-input::placeholder { color: rgba(255,255,255,0.25); }
+  .l-btn {
+    width: 100%; padding: 13px; background: #fff; color: #000; border: none;
+    border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer;
+    font-family: 'Inter', sans-serif; transition: opacity 0.2s; margin-top: 4px;
+  }
+  .l-btn:hover { opacity: 0.88; }
+  .l-error { color: rgba(239,68,68,0.85); font-size: 13px; margin-top: 12px; display: none; }
+
+  /* ===== ADMIN DASHBOARD ===== */
+  #dashboard { display: none; }
+
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 220px;
+    background: rgba(255,255,255,0.03); border-right: 1px solid rgba(255,255,255,0.07);
+    padding: 28px 16px; display: flex; flex-direction: column; gap: 4px; z-index: 10;
+  }
+  .sidebar-logo { font-size: 14px; font-weight: 800; letter-spacing: 0.1em; color: #fff; padding: 0 8px; margin-bottom: 24px; }
+  .sidebar-label { font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.28); padding: 0 8px; margin: 16px 0 6px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+    border-radius: 8px; color: rgba(255,255,255,0.50); font-size: 14px;
+    cursor: pointer; transition: background 0.15s, color 0.15s; border: none;
+    background: transparent; width: 100%; text-align: left; font-family: 'Inter', sans-serif;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.80); }
+  .nav-item.active { background: rgba(80,170,255,0.15); color: #60a5fa; }
+  .nav-item .icon { font-size: 16px; width: 18px; text-align: center; }
+  .sidebar-bottom { margin-top: auto; }
+  .logout-btn {
+    width: 100%; padding: 9px 12px; background: transparent;
+    border: 1px solid rgba(239,68,68,0.25); border-radius: 8px;
+    color: rgba(239,68,68,0.70); font-size: 13px; font-family: 'Inter', sans-serif;
+    cursor: pointer; transition: background 0.15s, color 0.15s;
+  }
+  .logout-btn:hover { background: rgba(239,68,68,0.10); color: rgba(239,68,68,0.90); }
+
+  .main { margin-left: 220px; padding: 36px 40px; min-height: 100vh; }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .page-header { margin-bottom: 32px; }
+  .page-title { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+  .page-sub { font-size: 14px; color: rgba(255,255,255,0.38); }
+
+  /* ===== STAT CARDS ===== */
+  .stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .stat-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 22px 24px;
+  }
+  .sc-label { font-size: 12px; color: rgba(255,255,255,0.38); margin-bottom: 8px; letter-spacing: 0.03em; }
+  .sc-num { font-size: 36px; font-weight: 800; color: #fff; letter-spacing: -0.03em; }
+  .sc-change { font-size: 12px; margin-top: 4px; }
+  .sc-blue { border-left: 3px solid rgba(59,130,246,0.60); }
+  .sc-green { border-left: 3px solid rgba(16,185,129,0.60); }
+  .sc-purple { border-left: 3px solid rgba(139,92,246,0.60); }
+  .sc-amber { border-left: 3px solid rgba(251,191,36,0.60); }
+
+  /* ===== TABLE ===== */
+  .table-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; overflow: hidden; margin-bottom: 24px;
+  }
+  .table-header {
+    padding: 18px 24px; border-bottom: 1px solid rgba(255,255,255,0.07);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .table-title { font-size: 15px; font-weight: 600; color: #fff; }
+  .table-count { font-size: 12px; color: rgba(255,255,255,0.38); }
+  .export-btn {
+    padding: 7px 16px; background: transparent; border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px; color: rgba(255,255,255,0.60); font-size: 13px;
+    font-family: 'Inter', sans-serif; cursor: pointer; transition: border-color 0.2s, color 0.2s;
+  }
+  .export-btn:hover { border-color: rgba(255,255,255,0.35); color: #fff; }
+  table { width: 100%; border-collapse: collapse; }
+  th { padding: 12px 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.30); text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  td { padding: 14px 20px; font-size: 13px; color: rgba(255,255,255,0.72); border-bottom: 1px solid rgba(255,255,255,0.04); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  }
+  .badge-blue { background: rgba(59,130,246,0.18); color: rgba(96,165,250,0.90); }
+  .badge-green { background: rgba(16,185,129,0.18); color: rgba(52,211,153,0.90); }
+  .badge-purple { background: rgba(139,92,246,0.18); color: rgba(167,139,250,0.90); }
+  .empty-row td { text-align: center; padding: 40px; color: rgba(255,255,255,0.25); font-size: 14px; }
+
+  /* ===== SEARCH / FILTER ===== */
+  .table-toolbar { padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; gap: 12px; }
+  .search-input {
+    flex: 1; padding: 8px 14px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 8px; color: #fff; font-size: 13px; font-family: 'Inter', sans-serif; outline: none;
+  }
+  .search-input::placeholder { color: rgba(255,255,255,0.25); }
+  .search-input:focus { border-color: rgba(80,170,255,0.40); }
+
+  /* ===== DELETE ===== */
+  .del-btn {
+    background: none; border: none; color: rgba(239,68,68,0.50); cursor: pointer;
+    font-size: 14px; padding: 4px 8px; border-radius: 6px; transition: background 0.15s, color 0.15s;
+  }
+  .del-btn:hover { background: rgba(239,68,68,0.10); color: rgba(239,68,68,0.85); }
+
+  @media (max-width: 768px) {
+    .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; flex-wrap: wrap; padding: 16px; }
+    .main { margin-left: 0; padding: 20px 16px; }
+    table { font-size: 12px; } th, td { padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">IA ATELIER</div>
+    <div class="login-sub">Admin Portal</div>
+    <div class="login-title">Sign in</div>
+    <input class="l-input" type="text" id="admin-user" placeholder="Username" onkeydown="if(event.key==='Enter')login()">
+    <input class="l-input" type="password" id="admin-pass" placeholder="Password" onkeydown="if(event.key==='Enter')login()">
+    <button class="l-btn" onclick="login()">Sign in →</button>
+    <div class="l-error" id="l-error">Invalid credentials. Try again.</div>
+    <div style="margin-top:20px; font-size:12px; color:rgba(255,255,255,0.25);">Default: admin / iaatelier2025</div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="sidebar">
+    <div class="sidebar-logo">IA ATELIER</div>
+    <div class="sidebar-label">Overview</div>
+    <button class="nav-item active" onclick="showPage('overview', this)"><span class="icon">📊</span> Dashboard</button>
+    <div class="sidebar-label">Submissions</div>
+    <button class="nav-item" onclick="showPage('waitlist', this)"><span class="icon">🚀</span> Waitlist</button>
+    <button class="nav-item" onclick="showPage('newsletter', this)"><span class="icon">📬</span> Newsletter</button>
+    <button class="nav-item" onclick="showPage('contact', this)"><span class="icon">💬</span> Contact</button>
+    <div class="sidebar-bottom">
+      <button class="logout-btn" onclick="logout()">Sign out</button>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- OVERVIEW PAGE -->
+    <div class="page active" id="page-overview">
+      <div class="page-header">
+        <div class="page-title">Dashboard</div>
+        <div class="page-sub">Overview of all IA ATELIER submissions</div>
+      </div>
+      <div class="stat-cards">
+        <div class="stat-card sc-purple">
+          <div class="sc-label">Waitlist Signups</div>
+          <div class="sc-num" id="ov-waitlist">0</div>
+          <div class="sc-change" style="color:rgba(167,139,250,0.7);">Total registered</div>
+        </div>
+        <div class="stat-card sc-green">
+          <div class="sc-label">Newsletter Subs</div>
+          <div class="sc-num" id="ov-newsletter">0</div>
+          <div class="sc-change" style="color:rgba(52,211,153,0.7);">Active subscribers</div>
+        </div>
+        <div class="stat-card sc-blue">
+          <div class="sc-label">Contact Inquiries</div>
+          <div class="sc-num" id="ov-contact">0</div>
+          <div class="sc-change" style="color:rgba(96,165,250,0.7);">Messages received</div>
+        </div>
+        <div class="stat-card sc-amber">
+          <div class="sc-label">Total Leads</div>
+          <div class="sc-num" id="ov-total">0</div>
+          <div class="sc-change" style="color:rgba(251,191,36,0.7);">All submissions</div>
+        </div>
+      </div>
+
+      <!-- Recent activity -->
+      <div class="table-card">
+        <div class="table-header">
+          <div class="table-title">Recent Activity</div>
+          <div class="table-count" id="recent-count">All submissions</div>
+        </div>
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Type</th><th>Date</th></tr></thead>
+          <tbody id="recent-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- WAITLIST PAGE -->
+    <div class="page" id="page-waitlist">
+      <div class="page-header">
+        <div class="page-title">🚀 Waitlist</div>
+        <div class="page-sub">Users waiting for IA ATELIER launch</div>
+      </div>
+      <div class="table-card">
+        <div class="table-header">
+          <div class="table-title">Waitlist Signups</div>
+          <button class="export-btn" onclick="exportCSV('waitlist')">Export CSV</button>
+        </div>
+        <div class="table-toolbar">
+          <input class="search-input" placeholder="Search by name or email..." oninput="filterTable('waitlist', this.value)">
+        </div>
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Company</th><th>Team Size</th><th>Date</th><th></th></tr></thead>
+          <tbody id="waitlist-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- NEWSLETTER PAGE -->
+    <div class="page" id="page-newsletter">
+      <div class="page-header">
+        <div class="page-title">📬 Newsletter</div>
+        <div class="page-sub">Email subscribers list</div>
+      </div>
+      <div class="table-card">
+        <div class="table-header">
+          <div class="table-title">Subscribers</div>
+          <button class="export-btn" onclick="exportCSV('newsletter')">Export CSV</button>
+        </div>
+        <div class="table-toolbar">
+          <input class="search-input" placeholder="Search by name or email..." oninput="filterTable('newsletter', this.value)">
+        </div>
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Interest</th><th>Date</th><th></th></tr></thead>
+          <tbody id="newsletter-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div class="page" id="page-contact">
+      <div class="page-header">
+        <div class="page-title">💬 Contact Inquiries</div>
+        <div class="page-sub">Messages from potential clients</div>
+      </div>
+      <div class="table-card">
+        <div class="table-header">
+          <div class="table-title">Messages</div>
+          <button class="export-btn" onclick="exportCSV('contact')">Export CSV</button>
+        </div>
+        <div class="table-toolbar">
+          <input class="search-input" placeholder="Search messages..." oninput="filterTable('contact', this.value)">
+        </div>
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th><th></th></tr></thead>
+          <tbody id="contact-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const ADMIN_USER = 'admin';
+  const ADMIN_PASS = 'iaatelier2025';
+
+  function login() {
+    const u = document.getElementById('admin-user').value;
+    const p = document.getElementById('admin-pass').value;
+    if (u === ADMIN_USER && p === ADMIN_PASS) {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      loadAll();
+    } else {
+      document.getElementById('l-error').style.display = 'block';
+    }
+  }
+
+  function logout() {
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('dashboard').style.display = 'none';
+    document.getElementById('admin-user').value = '';
+    document.getElementById('admin-pass').value = '';
+  }
+
+  function showPage(name, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    btn.classList.add('active');
+    if (name !== 'overview') renderTable(name);
+  }
+
+  function getDB() {
+    try { return JSON.parse(localStorage.getItem('ia_atelier_db') || '{"waitlist":[],"newsletter":[],"contact":[]}'); }
+    catch(e) { return { waitlist:[], newsletter:[], contact:[] }; }
+  }
+  function saveDB(db) { localStorage.setItem('ia_atelier_db', JSON.stringify(db)); }
+
+  function fmtDate(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+  function truncate(str, n) { return str && str.length > n ? str.slice(0, n) + '…' : (str || '—'); }
+
+  function loadAll() {
+    const db = getDB();
+    document.getElementById('ov-waitlist').textContent = db.waitlist.length;
+    document.getElementById('ov-newsletter').textContent = db.newsletter.length;
+    document.getElementById('ov-contact').textContent = db.contact.length;
+    document.getElementById('ov-total').textContent = db.waitlist.length + db.newsletter.length + db.contact.length;
+
+    // Recent activity — all combined, latest first
+    const all = [
+      ...db.waitlist.map(r => ({...r, type:'waitlist'})),
+      ...db.newsletter.map(r => ({...r, type:'newsletter'})),
+      ...db.contact.map(r => ({...r, type:'contact'}))
+    ].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0, 20);
+
+    const tbody = document.getElementById('recent-tbody');
+    document.getElementById('recent-count').textContent = all.length + ' recent entries';
+    if (!all.length) {
+      tbody.innerHTML = '<tr class="empty-row"><td colspan="4">No submissions yet. Share your landing page to start collecting leads!</td></tr>';
+      return;
+    }
+    tbody.innerHTML = all.map(r => `
+      <tr>
+        <td>${r.name || '—'}</td>
+        <td style="color:rgba(96,165,250,0.85)">${r.email || '—'}</td>
+        <td><span class="badge ${r.type==='waitlist'?'badge-purple':r.type==='newsletter'?'badge-green':'badge-blue'}">${r.type}</span></td>
+        <td>${fmtDate(r.date)}</td>
+      </tr>`).join('');
+  }
+
+  function renderTable(type, filter='') {
+    const db = getDB();
+    const rows = (db[type] || []).filter(r => {
+      if (!filter) return true;
+      const q = filter.toLowerCase();
+      return Object.values(r).some(v => String(v).toLowerCase().includes(q));
+    }).slice().reverse();
+
+    const tbody = document.getElementById(type + '-tbody');
+    if (!rows.length) {
+      const cols = type === 'waitlist' ? 6 : type === 'newsletter' ? 5 : 6;
+      tbody.innerHTML = `<tr class="empty-row"><td colspan="${cols}">No ${type} submissions yet.</td></tr>`;
+      return;
+    }
+
+    if (type === 'waitlist') {
+      tbody.innerHTML = rows.map((r,i) => `<tr>
+        <td>${r.name||'—'}</td>
+        <td style="color:rgba(96,165,250,0.85)">${r.email||'—'}</td>
+        <td>${r.company||'—'}</td>
+        <td>${r.size||'—'}</td>
+        <td>${fmtDate(r.date)}</td>
+        <td><button class="del-btn" onclick="deleteEntry('waitlist',${db[type].length-1-i})">✕</button></td>
+      </tr>`).join('');
+    } else if (type === 'newsletter') {
+      tbody.innerHTML = rows.map((r,i) => `<tr>
+        <td>${r.name||'—'}</td>
+        <td style="color:rgba(96,165,250,0.85)">${r.email||'—'}</td>
+        <td>${r.interest||'—'}</td>
+        <td>${fmtDate(r.date)}</td>
+        <td><button class="del-btn" onclick="deleteEntry('newsletter',${db[type].length-1-i})">✕</button></td>
+      </tr>`).join('');
+    } else if (type === 'contact') {
+      tbody.innerHTML = rows.map((r,i) => `<tr>
+        <td>${r.name||'—'}</td>
+        <td style="color:rgba(96,165,250,0.85)">${r.email||'—'}</td>
+        <td>${r.subject||'—'}</td>
+        <td title="${r.message||''}">${truncate(r.message,60)}</td>
+        <td>${fmtDate(r.date)}</td>
+        <td><button class="del-btn" onclick="deleteEntry('contact',${db[type].length-1-i})">✕</button></td>
+      </tr>`).join('');
+    }
+  }
+
+  function filterTable(type, val) { renderTable(type, val); }
+
+  function deleteEntry(type, idx) {
+    if (!confirm('Delete this entry?')) return;
+    const db = getDB();
+    db[type].splice(idx, 1);
+    saveDB(db);
+    loadAll();
+    renderTable(type);
+  }
+
+  function exportCSV(type) {
+    const db = getDB();
+    const rows = db[type] || [];
+    if (!rows.length) { alert('No data to export.'); return; }
+    const keys = Object.keys(rows[0]);
+    const csv = [keys.join(','), ...rows.map(r => keys.map(k => `"${(r[k]||'').replace(/"/g,'""')}"`).join(','))].join('\n');
+    const a = document.createElement('a');
+    a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+    a.download = `ia_atelier_${type}_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+  }
+</script>
+</body>
+</html>
